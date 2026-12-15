@@ -80,8 +80,8 @@
       "replyIdRule": "$.reply_id",
       "replyAvatarRule": "$.Common.user_info.base_info.user_avatar",
       "replyNameRule": "$.Common.user_info.base_info.user_name",
-      "replyBadgeRule": "<js>var u=src.get(\"Common\").get(\"user_info\").get(\"user_tag\");var b=[];if(u){if(String(u.get(\"is_author\"))===\"true\")b.push(\"作者\");if(String(u.get(\"is_vip\"))===\"true\"||String(u.get(\"is_blue_vip\"))===\"true\")b.push(\"VIP\")}b.join(\",\")</js>",
-      "replyContentRule": "<js>var cm=src.get(\"Common\");var ct=cm.get(\"content\");var text=String(ct.get(\"text\")||\"\");var img=\"\";var iml=ct.get(\"image_data_list\");if(iml){var il=iml.get(\"image_data\");if(il&&il.size()>0){img=String(il.get(0).get(\"web_url\"))}}var rtn=\"\";var rt=src.get(\"reply_to_user_info\");if(rt){var rb=rt.get(\"base_info\");if(rb){rtn=String(rb.get(\"user_name\")||\"\")}}var st=src.get(\"stat\");var out={text:text,likeCount:st?(st.get(\"digg_count\")||0):0};if(rtn)out.replyToName=rtn;if(img)out.img=img;var ts=cm.get(\"create_timestamp\");if(ts){var d2=new Date(Number(ts)*1000);var p2=function(x){return(x<10?\"0\":\"\")+x};out.time=d2.getFullYear()+\"/\"+p2(d2.getMonth()+1)+\"/\"+p2(d2.getDate())}JSON.stringify(out)</js>"
+      "replyBadgeRule": "<js>var u=src.Common.user_info.user_tag;var b=[];if(u){if(u.is_author===true)b.push(\"作者\");if(u.is_vip===true||u.is_blue_vip===true)b.push(\"VIP\")}b.join(\",\")</js>",
+      "replyContentRule": "<js>var cm=src.Common;var ct=cm.content;var text=String(ct.text||\"\");var img=\"\";var iml=ct.image_data_list;if(iml){var il=iml.image_data;if(il&&il.length>0){img=String(il[0].web_url)}}var rtn=\"\";var rt=src.reply_to_user_info;if(rt&&rt.base_info){rtn=String(rt.base_info.user_name||\"\")}var st=src.stat;var out={text:text,likeCount:st?(st.digg_count||0):0};if(rtn)out.replyToName=rtn;if(img)out.img=img;var ts=cm.create_timestamp;if(ts){var d2=new Date(Number(ts)*1000);var p2=function(x){return(x<10?\"0\":\"\")+x};out.time=d2.getFullYear()+\"/\"+p2(d2.getMonth()+1)+\"/\"+p2(d2.getDate())}JSON.stringify(out)</js>"
     }
   },
   {
@@ -165,8 +165,8 @@
       "replyIdRule": "$.reply_id",
       "replyAvatarRule": "$.Common.user_info.base_info.user_avatar",
       "replyNameRule": "$.Common.user_info.base_info.user_name",
-      "replyBadgeRule": "<js>var u=src.get(\"Common\").get(\"user_info\").get(\"user_tag\");var b=[];if(u){if(String(u.get(\"is_author\"))===\"true\")b.push(\"作者\");if(String(u.get(\"is_vip\"))===\"true\"||String(u.get(\"is_blue_vip\"))===\"true\")b.push(\"VIP\")}b.join(\",\")</js>",
-      "replyContentRule": "<js>var cm=src.get(\"Common\");var ct=cm.get(\"content\");var text=String(ct.get(\"text\")||\"\");var img=\"\";var iml=ct.get(\"image_data_list\");if(iml){var il=iml.get(\"image_data\");if(il&&il.size()>0){img=String(il.get(0).get(\"web_url\"))}}var rtn=\"\";var rt=src.get(\"reply_to_user_info\");if(rt){var rb=rt.get(\"base_info\");if(rb){rtn=String(rb.get(\"user_name\")||\"\")}}var st=src.get(\"stat\");var out={text:text,likeCount:st?(st.get(\"digg_count\")||0):0};if(rtn)out.replyToName=rtn;if(img)out.img=img;var ts=cm.get(\"create_timestamp\");if(ts){var d2=new Date(Number(ts)*1000);var p2=function(x){return(x<10?\"0\":\"\")+x};out.time=d2.getFullYear()+\"/\"+p2(d2.getMonth()+1)+\"/\"+p2(d2.getDate())}JSON.stringify(out)</js>"
+      "replyBadgeRule": "<js>var u=src.Common.user_info.user_tag;var b=[];if(u){if(u.is_author===true)b.push(\"作者\");if(u.is_vip===true||u.is_blue_vip===true)b.push(\"VIP\")}b.join(\",\")</js>",
+      "replyContentRule": "<js>var cm=src.Common;var ct=cm.content;var text=String(ct.text||\"\");var img=\"\";var iml=ct.image_data_list;if(iml){var il=iml.image_data;if(il&&il.length>0){img=String(il[0].web_url)}}var rtn=\"\";var rt=src.reply_to_user_info;if(rt&&rt.base_info){rtn=String(rt.base_info.user_name||\"\")}var st=src.stat;var out={text:text,likeCount:st?(st.digg_count||0):0};if(rtn)out.replyToName=rtn;if(img)out.img=img;var ts=cm.create_timestamp;if(ts){var d2=new Date(Number(ts)*1000);var p2=function(x){return(x<10?\"0\":\"\")+x};out.time=d2.getFullYear()+\"/\"+p2(d2.getMonth()+1)+\"/\"+p2(d2.getDate())}JSON.stringify(out)</js>"
     }
   },
   {
@@ -250,8 +250,8 @@
       "replyIdRule": "$.reply_id",
       "replyAvatarRule": "$.Common.user_info.base_info.user_avatar",
       "replyNameRule": "$.Common.user_info.base_info.user_name",
-      "replyBadgeRule": "<js>var u=src.get(\"Common\").get(\"user_info\").get(\"user_tag\");var b=[];if(u){if(String(u.get(\"is_author\"))===\"true\")b.push(\"作者\");if(String(u.get(\"is_vip\"))===\"true\"||String(u.get(\"is_blue_vip\"))===\"true\")b.push(\"VIP\")}b.join(\",\")</js>",
-      "replyContentRule": "<js>var cm=src.get(\"Common\");var ct=cm.get(\"content\");var text=String(ct.get(\"text\")||\"\");var img=\"\";var iml=ct.get(\"image_data_list\");if(iml){var il=iml.get(\"image_data\");if(il&&il.size()>0){img=String(il.get(0).get(\"web_url\"))}}var rtn=\"\";var rt=src.get(\"reply_to_user_info\");if(rt){var rb=rt.get(\"base_info\");if(rb){rtn=String(rb.get(\"user_name\")||\"\")}}var st=src.get(\"stat\");var out={text:text,likeCount:st?(st.get(\"digg_count\")||0):0};if(rtn)out.replyToName=rtn;if(img)out.img=img;var ts=cm.get(\"create_timestamp\");if(ts){var d2=new Date(Number(ts)*1000);var p2=function(x){return(x<10?\"0\":\"\")+x};out.time=d2.getFullYear()+\"/\"+p2(d2.getMonth()+1)+\"/\"+p2(d2.getDate())}JSON.stringify(out)</js>"
+      "replyBadgeRule": "<js>var u=src.Common.user_info.user_tag;var b=[];if(u){if(u.is_author===true)b.push(\"作者\");if(u.is_vip===true||u.is_blue_vip===true)b.push(\"VIP\")}b.join(\",\")</js>",
+      "replyContentRule": "<js>var cm=src.Common;var ct=cm.content;var text=String(ct.text||\"\");var img=\"\";var iml=ct.image_data_list;if(iml){var il=iml.image_data;if(il&&il.length>0){img=String(il[0].web_url)}}var rtn=\"\";var rt=src.reply_to_user_info;if(rt&&rt.base_info){rtn=String(rt.base_info.user_name||\"\")}var st=src.stat;var out={text:text,likeCount:st?(st.digg_count||0):0};if(rtn)out.replyToName=rtn;if(img)out.img=img;var ts=cm.create_timestamp;if(ts){var d2=new Date(Number(ts)*1000);var p2=function(x){return(x<10?\"0\":\"\")+x};out.time=d2.getFullYear()+\"/\"+p2(d2.getMonth()+1)+\"/\"+p2(d2.getDate())}JSON.stringify(out)</js>"
     }
   },
   {
@@ -335,8 +335,8 @@
       "replyIdRule": "$.reply_id",
       "replyAvatarRule": "$.Common.user_info.base_info.user_avatar",
       "replyNameRule": "$.Common.user_info.base_info.user_name",
-      "replyBadgeRule": "<js>var u=src.get(\"Common\").get(\"user_info\").get(\"user_tag\");var b=[];if(u){if(String(u.get(\"is_author\"))===\"true\")b.push(\"作者\");if(String(u.get(\"is_vip\"))===\"true\"||String(u.get(\"is_blue_vip\"))===\"true\")b.push(\"VIP\")}b.join(\",\")</js>",
-      "replyContentRule": "<js>var cm=src.get(\"Common\");var ct=cm.get(\"content\");var text=String(ct.get(\"text\")||\"\");var img=\"\";var iml=ct.get(\"image_data_list\");if(iml){var il=iml.get(\"image_data\");if(il&&il.size()>0){img=String(il.get(0).get(\"web_url\"))}}var rtn=\"\";var rt=src.get(\"reply_to_user_info\");if(rt){var rb=rt.get(\"base_info\");if(rb){rtn=String(rb.get(\"user_name\")||\"\")}}var st=src.get(\"stat\");var out={text:text,likeCount:st?(st.get(\"digg_count\")||0):0};if(rtn)out.replyToName=rtn;if(img)out.img=img;var ts=cm.get(\"create_timestamp\");if(ts){var d2=new Date(Number(ts)*1000);var p2=function(x){return(x<10?\"0\":\"\")+x};out.time=d2.getFullYear()+\"/\"+p2(d2.getMonth()+1)+\"/\"+p2(d2.getDate())}JSON.stringify(out)</js>"
+      "replyBadgeRule": "<js>var u=src.Common.user_info.user_tag;var b=[];if(u){if(u.is_author===true)b.push(\"作者\");if(u.is_vip===true||u.is_blue_vip===true)b.push(\"VIP\")}b.join(\",\")</js>",
+      "replyContentRule": "<js>var cm=src.Common;var ct=cm.content;var text=String(ct.text||\"\");var img=\"\";var iml=ct.image_data_list;if(iml){var il=iml.image_data;if(il&&il.length>0){img=String(il[0].web_url)}}var rtn=\"\";var rt=src.reply_to_user_info;if(rt&&rt.base_info){rtn=String(rt.base_info.user_name||\"\")}var st=src.stat;var out={text:text,likeCount:st?(st.digg_count||0):0};if(rtn)out.replyToName=rtn;if(img)out.img=img;var ts=cm.create_timestamp;if(ts){var d2=new Date(Number(ts)*1000);var p2=function(x){return(x<10?\"0\":\"\")+x};out.time=d2.getFullYear()+\"/\"+p2(d2.getMonth()+1)+\"/\"+p2(d2.getDate())}JSON.stringify(out)</js>"
     }
   },
   {
