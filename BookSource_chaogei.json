@@ -448,7 +448,7 @@
       "content": "<js>fqBind(java,source);fqAudioUrl(String(chapter.url||baseUrl))</js>"
     },
     "weight": 9999,
-    "exploreUrl": "<js>fqMediaCatList(2)</js>",
+    "exploreUrl": "<js>fqMediaCatList(2)/*v1.3.0*/</js>",
     "ruleExplore": {
       "author": "$.author\n<js>decodePUA(result)</js>",
       "coverUrl": "$.thumb_url",
@@ -511,7 +511,7 @@
       "imageDecode": "fqImgDecode(src,result)"
     },
     "weight": 9999,
-    "exploreUrl": "<js>fqMediaCatList(8)</js>",
+    "exploreUrl": "<js>fqMediaCatList(8)/*v1.3.0*/</js>",
     "ruleExplore": {
       "author": "$.author\n<js>decodePUA(result)</js>",
       "coverUrl": "$.thumb_url",
@@ -570,7 +570,7 @@
       "content": "<js>fqBind(java,source);fqVideoUrl(String(chapter.url||baseUrl))</js>"
     },
     "weight": 9999,
-    "exploreUrl": "<js>fqMediaCatList(11)</js>",
+    "exploreUrl": "<js>fqMediaCatList(11)/*v1.3.0*/</js>",
     "ruleExplore": {
       "author": "$.copyright",
       "coverUrl": "$.cover||$.video_detail.series_cover",
