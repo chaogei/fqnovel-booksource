@@ -420,7 +420,7 @@
       "name": "$.book_name\n<js>decodePUA(result)</js>",
       "author": "$.author\n<js>decodePUA(result)</js>",
       "kind": "<js>\nvar v=function(k){var x=result.get(k);return x==null?null:String(x)};\nvar parts=[];\nvar tg=v('tags')||v('category');if(tg)parts.push(decodePUA(tg));\nvar s=v('score');if(s&&parseFloat(s)>0)parts.push(s+'⭐');\nvar rc=v('read_cnt_text');if(rc){parts.push(decodePUA(rc))}else{var n=parseInt(v('read_count')||'0');if(n>0)parts.push((n>=10000?(n/10000).toFixed(1)+'万':n)+'人在看')}\nvar cs=v('creation_status');var st=cs=='1'?'连载':cs=='0'?'完结':cs=='4'?'已断更':'';if(st)parts.push(st);\nvar so=v('source');if(so)parts.push(decodePUA(so));\nparts.join(',')\n</js>",
-      "wordCount": "<js>\nvar w=result.get('word_number')||result.get('word_count');\nvar n=parseInt(String(w));\nisNaN(n)?'':(n>=10000?(n/10000).toFixed(1)+'万字':n+'字')\n</js>",
+      "wordCount": "<js>\nvar n=parseInt(String(result.get('serial_count')||result.get('serial_count_text')||'0'));\nisNaN(n)||n<=0?'':(n+'集')\n</js>",
       "lastChapter": "<js>\nvar t=decodePUA(String(result.get('last_chapter_title')||''));\nvar ts=String(result.get('last_chapter_update_time')||result.get('last_chapter_time')||'');\nif(ts.length>=10){var d=new Date(parseInt(ts)*1000);var p=function(x){return(x<10?'0':'')+x};t+='  更新 '+d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}\nt\n</js>",
       "intro": "$.abstract||$.book_abstract\n<js>decodePUA(result)</js>",
       "coverUrl": "$.thumb_url",
@@ -435,7 +435,7 @@
       "lastChapter": "{{$.last_chapter_title}}  更新时间 {{java.timeFormat(java.getString('$..last_chapter_update_time')*1000)}}",
       "name": "book_name",
       "tocUrl": "",
-      "wordCount": "word_number"
+      "wordCount": "<js>\nvar n=parseInt(String(result.get('serial_count')||result.get('serial_count_text')||'0'));\nisNaN(n)||n<=0?'':(n+'集')\n</js>"
     },
     "ruleToc": {
       "chapterList": "$.data.item_data_list[*]",
@@ -456,7 +456,7 @@
       "kind": "<js>\nvar v=function(k){var x=result.get(k);return x==null?null:String(x)};\nvar parts=[];\nvar tg=v('tags')||v('category');if(tg)parts.push(decodePUA(tg));\nvar s=v('score');if(s&&parseFloat(s)>0)parts.push(s+'⭐');\nvar rc=v('read_cnt_text');if(rc){parts.push(decodePUA(rc))}else{var n=parseInt(v('read_count')||'0');if(n>0)parts.push((n>=10000?(n/10000).toFixed(1)+'万':n)+'人在看')}\nvar cs=v('creation_status');var st=cs=='1'?'连载':cs=='0'?'完结':cs=='4'?'已断更':'';if(st)parts.push(st);\nvar so=v('source');if(so)parts.push(decodePUA(so));\nparts.join(',')\n</js>",
       "lastChapter": "<js>\nvar t=decodePUA(String(result.get('last_chapter_title')||''));\nvar ts=String(result.get('last_chapter_update_time')||result.get('last_chapter_time')||'');\nif(ts.length>=10){var d=new Date(parseInt(ts)*1000);var p=function(x){return(x<10?'0':'')+x};t+='  更新 '+d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}\nt\n</js>",
       "name": "$.book_name\n<js>decodePUA(result)</js>",
-      "wordCount": "<js>\nvar w=result.get('word_number')||result.get('word_count');\nvar n=parseInt(String(w));\nisNaN(n)?'':(n>=10000?(n/10000).toFixed(1)+'万字':n+'字')\n</js>",
+      "wordCount": "<js>\nvar n=parseInt(String(result.get('serial_count')||result.get('serial_count_text')||'0'));\nisNaN(n)||n<=0?'':(n+'集')\n</js>",
       "bookUrl": "<js>\"https://api5-normal-lq.fqnovel.com/reading/bookapi/directory/all_items/v/?need_version=true&book_id=\"+result.get(\"book_id\")+\"@js:fqBind(java,source);result=fqExplore(result)\"</js>",
       "bookList": "$.search_tabs[?(@.tab_type==2)].data[*].book_data[*]||$..book_data[*]"
     }
@@ -482,7 +482,7 @@
       "name": "$.book_name\n<js>decodePUA(result)</js>",
       "author": "$.author\n<js>decodePUA(result)</js>",
       "kind": "<js>\nvar v=function(k){var x=result.get(k);return x==null?null:String(x)};\nvar parts=[];\nvar tg=v('tags')||v('category');if(tg)parts.push(decodePUA(tg));\nvar s=v('score');if(s&&parseFloat(s)>0)parts.push(s+'⭐');\nvar rc=v('read_cnt_text');if(rc){parts.push(decodePUA(rc))}else{var n=parseInt(v('read_count')||'0');if(n>0)parts.push((n>=10000?(n/10000).toFixed(1)+'万':n)+'人在看')}\nvar cs=v('creation_status');var st=cs=='1'?'连载':cs=='0'?'完结':cs=='4'?'已断更':'';if(st)parts.push(st);\nvar so=v('source');if(so)parts.push(decodePUA(so));\nparts.join(',')\n</js>",
-      "wordCount": "<js>\nvar w=result.get('word_number')||result.get('word_count');\nvar n=parseInt(String(w));\nisNaN(n)?'':(n>=10000?(n/10000).toFixed(1)+'万字':n+'字')\n</js>",
+      "wordCount": "<js>\nvar n=parseInt(String(result.get('serial_count')||result.get('serial_count_text')||'0'));\nisNaN(n)||n<=0?'':(n+'话')\n</js>",
       "lastChapter": "<js>\nvar t=decodePUA(String(result.get('last_chapter_title')||''));\nvar ts=String(result.get('last_chapter_update_time')||result.get('last_chapter_time')||'');\nif(ts.length>=10){var d=new Date(parseInt(ts)*1000);var p=function(x){return(x<10?'0':'')+x};t+='  更新 '+d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}\nt\n</js>",
       "intro": "$.abstract||$.book_abstract\n<js>decodePUA(result)</js>",
       "coverUrl": "$.thumb_url",
@@ -497,7 +497,7 @@
       "lastChapter": "{{$.last_chapter_title}}  更新时间 {{java.timeFormat(java.getString('$..last_chapter_update_time')*1000)}}",
       "name": "book_name",
       "tocUrl": "",
-      "wordCount": "word_number"
+      "wordCount": "<js>\nvar n=parseInt(String(result.get('serial_count')||result.get('serial_count_text')||'0'));\nisNaN(n)||n<=0?'':(n+'话')\n</js>"
     },
     "ruleToc": {
       "chapterList": "$.data.item_data_list[*]",
@@ -519,7 +519,7 @@
       "kind": "<js>\nvar v=function(k){var x=result.get(k);return x==null?null:String(x)};\nvar parts=[];\nvar tg=v('tags')||v('category');if(tg)parts.push(decodePUA(tg));\nvar s=v('score');if(s&&parseFloat(s)>0)parts.push(s+'⭐');\nvar rc=v('read_cnt_text');if(rc){parts.push(decodePUA(rc))}else{var n=parseInt(v('read_count')||'0');if(n>0)parts.push((n>=10000?(n/10000).toFixed(1)+'万':n)+'人在看')}\nvar cs=v('creation_status');var st=cs=='1'?'连载':cs=='0'?'完结':cs=='4'?'已断更':'';if(st)parts.push(st);\nvar so=v('source');if(so)parts.push(decodePUA(so));\nparts.join(',')\n</js>",
       "lastChapter": "<js>\nvar t=decodePUA(String(result.get('last_chapter_title')||''));\nvar ts=String(result.get('last_chapter_update_time')||result.get('last_chapter_time')||'');\nif(ts.length>=10){var d=new Date(parseInt(ts)*1000);var p=function(x){return(x<10?'0':'')+x};t+='  更新 '+d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}\nt\n</js>",
       "name": "$.book_name\n<js>decodePUA(result)</js>",
-      "wordCount": "<js>\nvar w=result.get('word_number')||result.get('word_count');\nvar n=parseInt(String(w));\nisNaN(n)?'':(n>=10000?(n/10000).toFixed(1)+'万字':n+'字')\n</js>",
+      "wordCount": "<js>\nvar n=parseInt(String(result.get('serial_count')||result.get('serial_count_text')||'0'));\nisNaN(n)||n<=0?'':(n+'话')\n</js>",
       "bookUrl": "<js>\"https://api5-normal-lq.fqnovel.com/reading/bookapi/directory/all_items/v/?need_version=true&book_id=\"+result.get(\"book_id\")+\"@js:fqBind(java,source);result=fqExplore(result)\"</js>",
       "bookList": "$.search_tabs[?(@.tab_type==8)].data[*].book_data[*]||$..book_data[*]"
     }
