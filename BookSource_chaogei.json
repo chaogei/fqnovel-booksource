@@ -63,18 +63,18 @@
     "ruleReview": {
       "enabled": true,
       "reviewSummaryUrl": "<js>fqBind(java,source);fqReviewSummaryUrl(String(chapter.url||baseUrl),String(book.bookUrl))</js>",
-      "summaryListRule": "<js>var d=JSON.parse(result);var o=(d.data&&d.data.data)||{};var arr=[];for(var k in o){var v=o[k];v._k=k;arr.push(v)}arr</js>",
-      "summaryParagraphIndexRule": "<js>String(parseInt(result._k)+1)</js>",
-      "summaryCountRule": "<js>String(result.count||0)</js>",
-      "summaryParagraphDataRule": "<js>result._k+\"|\"+fqBookId(String(book.bookUrl))</js>",
+      "summaryListRule": "<js>var d=JSON.parse(src);var o=(d.data&&d.data.data)||{};var arr=[];for(var k in o){var v=o[k];v._k=k;arr.push(v)}arr</js>",
+      "summaryParagraphIndexRule": "<js>String(parseInt(src._k)+1)</js>",
+      "summaryCountRule": "<js>String(src.count||0)</js>",
+      "summaryParagraphDataRule": "<js>src._k+\"|\"+fqBookId(String(book.bookUrl))</js>",
       "reviewDetailUrl": "<js>var pd=String(paraData||\"\").split(\"|\");fqReviewDetailUrl(String(chapter.url||baseUrl),pd[0],pd[1],\"\")</js>",
-      "reviewDetailNextPageUrl": "<js>var d=JSON.parse(result);var ci=d.data&&d.data.common_list_info;if(ci&&ci.has_more&&ci.cursor){var pd=String(paraData||\"\").split(\"|\");fqReviewDetailUrl(String(chapter.url||baseUrl),pd[0],pd[1],String(ci.cursor))}else{\"\"}</js>",
+      "reviewDetailNextPageUrl": "<js>var d=JSON.parse(src);var ci=d.data&&d.data.common_list_info;if(ci&&ci.has_more&&ci.cursor){var pd=String(paraData||\"\").split(\"|\");fqReviewDetailUrl(String(chapter.url||baseUrl),pd[0],pd[1],String(ci.cursor))}else{\"\"}</js>",
       "detailListRule": "$.data.data_list[*]",
       "detailIdRule": "$.comment.comment_id",
       "detailAvatarRule": "$.comment.common.user_info.base_info.user_avatar",
       "detailNameRule": "$.comment.common.user_info.base_info.user_name",
-      "detailBadgeRule": "<js>var c=result.get(\"comment\");var u=c.get(\"common\").get(\"user_info\");var t=u.get(\"user_tag\");var b=[];if(t&&t.get(\"is_author\"))b.push(\"作者\");if(t&&t.get(\"is_vip\"))b.push(\"VIP\");b.join(\",\")</js>",
-      "detailContentRule": "<js>var c=result.get(\"comment\");var cm=c.get(\"common\");var ct=cm.get(\"content\");var text=String(ct.get(\"text\")||\"\");var img=\"\";var iml=ct.get(\"image_data_list\");if(iml){var il=iml.get(\"image_data\");if(il&&il.size()>0){img=String(il.get(0).get(\"web_url\"))}}var st=c.get(\"stat\");var out={text:text,likeCount:st.get(\"digg_count\")||0,replyCount:st.get(\"reply_count\")||0};if(img)out.img=img;var ts=cm.get(\"create_timestamp\");if(ts){var d2=new Date(Number(ts)*1000);var p2=function(x){return(x<10?\"0\":\"\")+x};out.time=d2.getFullYear()+\"/\"+p2(d2.getMonth()+1)+\"/\"+p2(d2.getDate())}JSON.stringify(out)</js>"
+      "detailBadgeRule": "<js>var c=src.get(\"comment\");var u=c.get(\"common\").get(\"user_info\");var t=u.get(\"user_tag\");var b=[];if(t&&t.get(\"is_author\"))b.push(\"作者\");if(t&&t.get(\"is_vip\"))b.push(\"VIP\");b.join(\",\")</js>",
+      "detailContentRule": "<js>var c=src.get(\"comment\");var cm=c.get(\"common\");var ct=cm.get(\"content\");var text=String(ct.get(\"text\")||\"\");var img=\"\";var iml=ct.get(\"image_data_list\");if(iml){var il=iml.get(\"image_data\");if(il&&il.size()>0){img=String(il.get(0).get(\"web_url\"))}}var st=c.get(\"stat\");var out={text:text,likeCount:st.get(\"digg_count\")||0,replyCount:st.get(\"reply_count\")||0};if(img)out.img=img;var ts=cm.get(\"create_timestamp\");if(ts){var d2=new Date(Number(ts)*1000);var p2=function(x){return(x<10?\"0\":\"\")+x};out.time=d2.getFullYear()+\"/\"+p2(d2.getMonth()+1)+\"/\"+p2(d2.getDate())}JSON.stringify(out)</js>"
     }
   },
   {
@@ -141,18 +141,18 @@
     "ruleReview": {
       "enabled": true,
       "reviewSummaryUrl": "<js>fqBind(java,source);fqReviewSummaryUrl(String(chapter.url||baseUrl),String(book.bookUrl))</js>",
-      "summaryListRule": "<js>var d=JSON.parse(result);var o=(d.data&&d.data.data)||{};var arr=[];for(var k in o){var v=o[k];v._k=k;arr.push(v)}arr</js>",
-      "summaryParagraphIndexRule": "<js>String(parseInt(result._k)+1)</js>",
-      "summaryCountRule": "<js>String(result.count||0)</js>",
-      "summaryParagraphDataRule": "<js>result._k+\"|\"+fqBookId(String(book.bookUrl))</js>",
+      "summaryListRule": "<js>var d=JSON.parse(src);var o=(d.data&&d.data.data)||{};var arr=[];for(var k in o){var v=o[k];v._k=k;arr.push(v)}arr</js>",
+      "summaryParagraphIndexRule": "<js>String(parseInt(src._k)+1)</js>",
+      "summaryCountRule": "<js>String(src.count||0)</js>",
+      "summaryParagraphDataRule": "<js>src._k+\"|\"+fqBookId(String(book.bookUrl))</js>",
       "reviewDetailUrl": "<js>var pd=String(paraData||\"\").split(\"|\");fqReviewDetailUrl(String(chapter.url||baseUrl),pd[0],pd[1],\"\")</js>",
-      "reviewDetailNextPageUrl": "<js>var d=JSON.parse(result);var ci=d.data&&d.data.common_list_info;if(ci&&ci.has_more&&ci.cursor){var pd=String(paraData||\"\").split(\"|\");fqReviewDetailUrl(String(chapter.url||baseUrl),pd[0],pd[1],String(ci.cursor))}else{\"\"}</js>",
+      "reviewDetailNextPageUrl": "<js>var d=JSON.parse(src);var ci=d.data&&d.data.common_list_info;if(ci&&ci.has_more&&ci.cursor){var pd=String(paraData||\"\").split(\"|\");fqReviewDetailUrl(String(chapter.url||baseUrl),pd[0],pd[1],String(ci.cursor))}else{\"\"}</js>",
       "detailListRule": "$.data.data_list[*]",
       "detailIdRule": "$.comment.comment_id",
       "detailAvatarRule": "$.comment.common.user_info.base_info.user_avatar",
       "detailNameRule": "$.comment.common.user_info.base_info.user_name",
-      "detailBadgeRule": "<js>var c=result.get(\"comment\");var u=c.get(\"common\").get(\"user_info\");var t=u.get(\"user_tag\");var b=[];if(t&&t.get(\"is_author\"))b.push(\"作者\");if(t&&t.get(\"is_vip\"))b.push(\"VIP\");b.join(\",\")</js>",
-      "detailContentRule": "<js>var c=result.get(\"comment\");var cm=c.get(\"common\");var ct=cm.get(\"content\");var text=String(ct.get(\"text\")||\"\");var img=\"\";var iml=ct.get(\"image_data_list\");if(iml){var il=iml.get(\"image_data\");if(il&&il.size()>0){img=String(il.get(0).get(\"web_url\"))}}var st=c.get(\"stat\");var out={text:text,likeCount:st.get(\"digg_count\")||0,replyCount:st.get(\"reply_count\")||0};if(img)out.img=img;var ts=cm.get(\"create_timestamp\");if(ts){var d2=new Date(Number(ts)*1000);var p2=function(x){return(x<10?\"0\":\"\")+x};out.time=d2.getFullYear()+\"/\"+p2(d2.getMonth()+1)+\"/\"+p2(d2.getDate())}JSON.stringify(out)</js>"
+      "detailBadgeRule": "<js>var c=src.get(\"comment\");var u=c.get(\"common\").get(\"user_info\");var t=u.get(\"user_tag\");var b=[];if(t&&t.get(\"is_author\"))b.push(\"作者\");if(t&&t.get(\"is_vip\"))b.push(\"VIP\");b.join(\",\")</js>",
+      "detailContentRule": "<js>var c=src.get(\"comment\");var cm=c.get(\"common\");var ct=cm.get(\"content\");var text=String(ct.get(\"text\")||\"\");var img=\"\";var iml=ct.get(\"image_data_list\");if(iml){var il=iml.get(\"image_data\");if(il&&il.size()>0){img=String(il.get(0).get(\"web_url\"))}}var st=c.get(\"stat\");var out={text:text,likeCount:st.get(\"digg_count\")||0,replyCount:st.get(\"reply_count\")||0};if(img)out.img=img;var ts=cm.get(\"create_timestamp\");if(ts){var d2=new Date(Number(ts)*1000);var p2=function(x){return(x<10?\"0\":\"\")+x};out.time=d2.getFullYear()+\"/\"+p2(d2.getMonth()+1)+\"/\"+p2(d2.getDate())}JSON.stringify(out)</js>"
     }
   },
   {
@@ -219,18 +219,18 @@
     "ruleReview": {
       "enabled": true,
       "reviewSummaryUrl": "<js>fqBind(java,source);fqReviewSummaryUrl(String(chapter.url||baseUrl),String(book.bookUrl))</js>",
-      "summaryListRule": "<js>var d=JSON.parse(result);var o=(d.data&&d.data.data)||{};var arr=[];for(var k in o){var v=o[k];v._k=k;arr.push(v)}arr</js>",
-      "summaryParagraphIndexRule": "<js>String(parseInt(result._k)+1)</js>",
-      "summaryCountRule": "<js>String(result.count||0)</js>",
-      "summaryParagraphDataRule": "<js>result._k+\"|\"+fqBookId(String(book.bookUrl))</js>",
+      "summaryListRule": "<js>var d=JSON.parse(src);var o=(d.data&&d.data.data)||{};var arr=[];for(var k in o){var v=o[k];v._k=k;arr.push(v)}arr</js>",
+      "summaryParagraphIndexRule": "<js>String(parseInt(src._k)+1)</js>",
+      "summaryCountRule": "<js>String(src.count||0)</js>",
+      "summaryParagraphDataRule": "<js>src._k+\"|\"+fqBookId(String(book.bookUrl))</js>",
       "reviewDetailUrl": "<js>var pd=String(paraData||\"\").split(\"|\");fqReviewDetailUrl(String(chapter.url||baseUrl),pd[0],pd[1],\"\")</js>",
-      "reviewDetailNextPageUrl": "<js>var d=JSON.parse(result);var ci=d.data&&d.data.common_list_info;if(ci&&ci.has_more&&ci.cursor){var pd=String(paraData||\"\").split(\"|\");fqReviewDetailUrl(String(chapter.url||baseUrl),pd[0],pd[1],String(ci.cursor))}else{\"\"}</js>",
+      "reviewDetailNextPageUrl": "<js>var d=JSON.parse(src);var ci=d.data&&d.data.common_list_info;if(ci&&ci.has_more&&ci.cursor){var pd=String(paraData||\"\").split(\"|\");fqReviewDetailUrl(String(chapter.url||baseUrl),pd[0],pd[1],String(ci.cursor))}else{\"\"}</js>",
       "detailListRule": "$.data.data_list[*]",
       "detailIdRule": "$.comment.comment_id",
       "detailAvatarRule": "$.comment.common.user_info.base_info.user_avatar",
       "detailNameRule": "$.comment.common.user_info.base_info.user_name",
-      "detailBadgeRule": "<js>var c=result.get(\"comment\");var u=c.get(\"common\").get(\"user_info\");var t=u.get(\"user_tag\");var b=[];if(t&&t.get(\"is_author\"))b.push(\"作者\");if(t&&t.get(\"is_vip\"))b.push(\"VIP\");b.join(\",\")</js>",
-      "detailContentRule": "<js>var c=result.get(\"comment\");var cm=c.get(\"common\");var ct=cm.get(\"content\");var text=String(ct.get(\"text\")||\"\");var img=\"\";var iml=ct.get(\"image_data_list\");if(iml){var il=iml.get(\"image_data\");if(il&&il.size()>0){img=String(il.get(0).get(\"web_url\"))}}var st=c.get(\"stat\");var out={text:text,likeCount:st.get(\"digg_count\")||0,replyCount:st.get(\"reply_count\")||0};if(img)out.img=img;var ts=cm.get(\"create_timestamp\");if(ts){var d2=new Date(Number(ts)*1000);var p2=function(x){return(x<10?\"0\":\"\")+x};out.time=d2.getFullYear()+\"/\"+p2(d2.getMonth()+1)+\"/\"+p2(d2.getDate())}JSON.stringify(out)</js>"
+      "detailBadgeRule": "<js>var c=src.get(\"comment\");var u=c.get(\"common\").get(\"user_info\");var t=u.get(\"user_tag\");var b=[];if(t&&t.get(\"is_author\"))b.push(\"作者\");if(t&&t.get(\"is_vip\"))b.push(\"VIP\");b.join(\",\")</js>",
+      "detailContentRule": "<js>var c=src.get(\"comment\");var cm=c.get(\"common\");var ct=cm.get(\"content\");var text=String(ct.get(\"text\")||\"\");var img=\"\";var iml=ct.get(\"image_data_list\");if(iml){var il=iml.get(\"image_data\");if(il&&il.size()>0){img=String(il.get(0).get(\"web_url\"))}}var st=c.get(\"stat\");var out={text:text,likeCount:st.get(\"digg_count\")||0,replyCount:st.get(\"reply_count\")||0};if(img)out.img=img;var ts=cm.get(\"create_timestamp\");if(ts){var d2=new Date(Number(ts)*1000);var p2=function(x){return(x<10?\"0\":\"\")+x};out.time=d2.getFullYear()+\"/\"+p2(d2.getMonth()+1)+\"/\"+p2(d2.getDate())}JSON.stringify(out)</js>"
     }
   },
   {
@@ -297,18 +297,18 @@
     "ruleReview": {
       "enabled": true,
       "reviewSummaryUrl": "<js>fqBind(java,source);fqReviewSummaryUrl(String(chapter.url||baseUrl),String(book.bookUrl))</js>",
-      "summaryListRule": "<js>var d=JSON.parse(result);var o=(d.data&&d.data.data)||{};var arr=[];for(var k in o){var v=o[k];v._k=k;arr.push(v)}arr</js>",
-      "summaryParagraphIndexRule": "<js>String(parseInt(result._k)+1)</js>",
-      "summaryCountRule": "<js>String(result.count||0)</js>",
-      "summaryParagraphDataRule": "<js>result._k+\"|\"+fqBookId(String(book.bookUrl))</js>",
+      "summaryListRule": "<js>var d=JSON.parse(src);var o=(d.data&&d.data.data)||{};var arr=[];for(var k in o){var v=o[k];v._k=k;arr.push(v)}arr</js>",
+      "summaryParagraphIndexRule": "<js>String(parseInt(src._k)+1)</js>",
+      "summaryCountRule": "<js>String(src.count||0)</js>",
+      "summaryParagraphDataRule": "<js>src._k+\"|\"+fqBookId(String(book.bookUrl))</js>",
       "reviewDetailUrl": "<js>var pd=String(paraData||\"\").split(\"|\");fqReviewDetailUrl(String(chapter.url||baseUrl),pd[0],pd[1],\"\")</js>",
-      "reviewDetailNextPageUrl": "<js>var d=JSON.parse(result);var ci=d.data&&d.data.common_list_info;if(ci&&ci.has_more&&ci.cursor){var pd=String(paraData||\"\").split(\"|\");fqReviewDetailUrl(String(chapter.url||baseUrl),pd[0],pd[1],String(ci.cursor))}else{\"\"}</js>",
+      "reviewDetailNextPageUrl": "<js>var d=JSON.parse(src);var ci=d.data&&d.data.common_list_info;if(ci&&ci.has_more&&ci.cursor){var pd=String(paraData||\"\").split(\"|\");fqReviewDetailUrl(String(chapter.url||baseUrl),pd[0],pd[1],String(ci.cursor))}else{\"\"}</js>",
       "detailListRule": "$.data.data_list[*]",
       "detailIdRule": "$.comment.comment_id",
       "detailAvatarRule": "$.comment.common.user_info.base_info.user_avatar",
       "detailNameRule": "$.comment.common.user_info.base_info.user_name",
-      "detailBadgeRule": "<js>var c=result.get(\"comment\");var u=c.get(\"common\").get(\"user_info\");var t=u.get(\"user_tag\");var b=[];if(t&&t.get(\"is_author\"))b.push(\"作者\");if(t&&t.get(\"is_vip\"))b.push(\"VIP\");b.join(\",\")</js>",
-      "detailContentRule": "<js>var c=result.get(\"comment\");var cm=c.get(\"common\");var ct=cm.get(\"content\");var text=String(ct.get(\"text\")||\"\");var img=\"\";var iml=ct.get(\"image_data_list\");if(iml){var il=iml.get(\"image_data\");if(il&&il.size()>0){img=String(il.get(0).get(\"web_url\"))}}var st=c.get(\"stat\");var out={text:text,likeCount:st.get(\"digg_count\")||0,replyCount:st.get(\"reply_count\")||0};if(img)out.img=img;var ts=cm.get(\"create_timestamp\");if(ts){var d2=new Date(Number(ts)*1000);var p2=function(x){return(x<10?\"0\":\"\")+x};out.time=d2.getFullYear()+\"/\"+p2(d2.getMonth()+1)+\"/\"+p2(d2.getDate())}JSON.stringify(out)</js>"
+      "detailBadgeRule": "<js>var c=src.get(\"comment\");var u=c.get(\"common\").get(\"user_info\");var t=u.get(\"user_tag\");var b=[];if(t&&t.get(\"is_author\"))b.push(\"作者\");if(t&&t.get(\"is_vip\"))b.push(\"VIP\");b.join(\",\")</js>",
+      "detailContentRule": "<js>var c=src.get(\"comment\");var cm=c.get(\"common\");var ct=cm.get(\"content\");var text=String(ct.get(\"text\")||\"\");var img=\"\";var iml=ct.get(\"image_data_list\");if(iml){var il=iml.get(\"image_data\");if(il&&il.size()>0){img=String(il.get(0).get(\"web_url\"))}}var st=c.get(\"stat\");var out={text:text,likeCount:st.get(\"digg_count\")||0,replyCount:st.get(\"reply_count\")||0};if(img)out.img=img;var ts=cm.get(\"create_timestamp\");if(ts){var d2=new Date(Number(ts)*1000);var p2=function(x){return(x<10?\"0\":\"\")+x};out.time=d2.getFullYear()+\"/\"+p2(d2.getMonth()+1)+\"/\"+p2(d2.getDate())}JSON.stringify(out)</js>"
     }
   },
   {
