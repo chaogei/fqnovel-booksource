@@ -14,7 +14,7 @@ https://cdn.jsdelivr.net/gh/chaogei/fqnovel-booksource@main/BookSource_chaogei.j
 备用（GitHub 直连）：
 
 ```
-https://github.com/chaogei/fqnovel-booksource/releases/download/v1.6.54/BookSource_chaogei.json
+https://github.com/chaogei/fqnovel-booksource/releases/latest/download/BookSource_chaogei.json
 ```
 
 导入后全选启用即可；个别有注意事项的源见下文标注。
